@@ -1,0 +1,98 @@
+https://chatgpt.com/s/t_6b03274ea9c88191b4549680c3f0bbca
+Here is the short summary of your **Spring Boot Employee Management API architecture**, layer by layer.
+
+## **Project architecture summary**
+
+| Layer                 | Package      | Responsibility                                                                 |
+| --------------------- | ------------ | ------------------------------------------------------------------------------ |
+| 1. Entity Layer       | `entity`     | Defines database table structure using JPA annotations.                        |
+| 2. Repository Layer   | `repository` | Communicates with the database using Spring Data JPA.                          |
+| 3. Service Layer      | `service`    | Contains business logic and application rules.                                 |
+| 4. Controller Layer   | `controller` | Handles HTTP requests and sends HTTP responses.                                |
+| 5. DTO Layer          | `dto`        | Transfers data between client and application.                                 |
+| 6. Mapper Layer       | `mapper`     | Converts Entity objects into DTOs and vice versa.                              |
+| 7. Exception Handling | `exception`  | Handles application errors globally and returns appropriate HTTP status codes. |
+
+## **Detailed explanation**
+
+**1. Entity Layer**
+
+- `Employee.java`
+- Defines employee fields: ID, name, email, department and salary.
+- Uses `@Entity`, `@Id`, `@GeneratedValue`, `@Column`.
+
+**2. Repository Layer**
+
+- `EmployeeRepository.java`
+- Extends `JpaRepository<Employee, Long>`.
+- Performs database operations.
+- Uses derived query methods such as `existsByEmail()` and `existsByEmailAndIdNot()`.
+
+**3. Service Layer**
+
+- `EmployeeService.java`
+- Contains business logic.
+- Implements CRUD operations.
+- Checks duplicate emails.
+- Communicates with Repository and Mapper.
+
+**4. Controller Layer**
+
+- `EmployeeController.java`
+- Uses `@RestController` and `@RequestMapping`.
+- Handles GET, POST, PUT, PATCH and DELETE.
+- Returns `ResponseEntity` with appropriate HTTP status codes.
+
+**5. DTO Layer**
+
+- `EmployeeRequestDTO.java`
+- `EmployeeResponseDTO.java`
+- `EmployeePatchDTO.java`
+- Separates API request/response structures from database entities.
+- Performs request validation.
+
+**6. Mapper Layer**
+
+- `EmployeeMapper.java`
+- Converts DTO → Entity.
+- Converts Entity → Response DTO.
+
+**7. Exception Handling**
+
+- `EmployeeNotFoundException.java`
+- `DuplicateEmailException.java`
+- `GlobalExceptionHandler.java`
+- Uses `@RestControllerAdvice` and `@ExceptionHandler`.
+- Handles 400 Bad Request, 404 Not Found and 409 Conflict.
+
+## **Request flow in your application**
+
+**Postman / Client**
+
+HTTP Request
+
+**Controller Layer**
+
+Receives request
+
+**DTO + Mapper**
+
+Validates and converts data
+
+**Service Layer**
+
+Business logic
+
+**Repository Layer**
+
+Database operations
+
+**MariaDB Database**
+
+Stores employee records
+
+**Exception Handler**
+
+Handles exceptions from the application and returns meaningful error responses.
+
+**Next topic:** Pagination and Sorting, followed by more advanced Spring Boot concepts.
